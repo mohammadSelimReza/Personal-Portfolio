@@ -7,13 +7,16 @@ const display = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-disp
 const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-plex-mono", display: "swap" });
 
 const description =
-  "Selim Reza, a backend engineer in Dhaka who also runs the servers. Explore the systems he built, from blood-donor matching to on-premises AI.";
+  "Selim Reza, backend and AI engineer for small health-tech and AI teams. Django, FastAPI, PostgreSQL, AWS and LLM features. Contract work, up to 20 hours a week.";
+const title = "Selim Reza | Backend & AI Engineer for health-tech and AI teams";
 
 export const metadata: Metadata = {
-  title: "Selim Reza: I build the systems a city runs on",
+  metadataBase: new URL("https://portfolio.selimreza.cloud"),
+  title,
   description,
-  openGraph: { title: "Selim Reza: Backend & Infrastructure", description, type: "website" },
-  twitter: { card: "summary_large_image", title: "Selim Reza: Backend & Infrastructure", description },
+  alternates: { canonical: "/" },
+  openGraph: { title, description, type: "website", url: "/", siteName: "Selim Reza" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { GROUND, LAB_URL, contact, incident, places, type Place } from "@/lib/city";
+import { track } from "@vercel/analytics";
+import { GROUND, HIRE_MAILTO, LAB_URL, contact, incident, places, type Place } from "@/lib/city";
 import { Alert, Building, Cables, Ground, Metro, Sky, Van } from "./Scene";
 
 const INCIDENT = "incident";
@@ -214,22 +215,45 @@ export default function City() {
           <Link href="/resume" className="text-[#c9cedb] hover:text-[#f4c77b]">
             Plain résumé
           </Link>
-          <a href={`mailto:${contact.email}`} className="text-[#c9cedb] hover:text-[#f4c77b]">
-            Email
+          <a
+            href={HIRE_MAILTO}
+            onClick={() => track("cta_email", { place: "header" })}
+            className="rounded-full border border-[#f4c77b] px-3 py-1 text-[#f4c77b] hover:bg-[#f4c77b] hover:text-[#080c19]"
+          >
+            Hire me
           </a>
         </nav>
       </header>
 
       <section className="pointer-events-none absolute left-5 right-5 top-16 z-10 max-w-[34rem] md:left-10 md:right-auto md:top-[12vh]">
-        <p className="mono text-[11px] tracking-[0.22em] text-[#f4c77b] md:text-[12px]">SELIM REZA · DHAKA</p>
-        <h1 className="mt-3 text-[2.1rem] font-semibold leading-[1.05] tracking-tight text-[#efe9dc] md:text-[3.6rem]">
-          I build the systems
-          <br />a city runs on.
+        <p className="mono text-[11px] tracking-[0.22em] text-[#f4c77b] md:text-[12px]">SELIM REZA · BACKEND &amp; AI ENGINEER</p>
+        <h1 className="mt-3 text-[1.9rem] font-semibold leading-[1.08] tracking-tight text-[#efe9dc] md:text-[3.2rem]">
+          Backend and AI help
+          <br />for health-tech teams.
         </h1>
-        <p className="mt-4 max-w-[28rem] text-[15px] leading-relaxed text-[#b9bfcf] md:text-[17px]">
-          Backend engineer, now running the servers too. Every building here is something I built. Tap one to light it up. Each one takes about ten seconds.
+        <p className="mt-4 max-w-[30rem] text-[15px] leading-relaxed text-[#b9bfcf] md:text-[17px]">
+          Django, FastAPI, PostgreSQL, AWS and LLM features, built and run from the API down to the server. Contract work from Dhaka, up to 20 hours a week.
+        </p>
+        <p className="pointer-events-auto mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[14px]">
+          <a
+            href={HIRE_MAILTO}
+            onClick={() => track("cta_email", { place: "hero" })}
+            className="rounded-full bg-[#f4c77b] px-4 py-1.5 font-semibold text-[#080c19] hover:bg-[#ffd99a]"
+          >
+            Email me about a project
+          </a>
+          <Link
+            href="/resume#work"
+            onClick={() => track("cta_work_with_me", { place: "hero" })}
+            className="text-[#9ff0e4] hover:underline"
+          >
+            Ways to work with me →
+          </Link>
         </p>
         <p className="mono mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11.5px] text-[#9aa3b8]">
+          <span className="flex items-center gap-1.5">
+            tap a building to see what I built
+          </span>
           <span className="flex items-center gap-1.5">
             <span className="inline-block h-[2px] w-5 bg-[#5fd4c4]" /> cables = how requests travel
           </span>
@@ -318,7 +342,7 @@ export default function City() {
         <div className="absolute bottom-6 left-1/2 z-20 w-[min(92vw,34rem)] -translate-x-1/2 rounded-xl border border-[#3a4466] bg-[#11172cf2] px-5 py-4 text-center shadow-2xl">
           <p className="text-[15px] text-[#efe9dc]">The whole city is lit. Thanks for walking through it.</p>
           <p className="mt-2 flex justify-center gap-5 text-[14px]">
-            <a href={`mailto:${contact.email}`} className="text-[#f4c77b] hover:underline">
+            <a href={HIRE_MAILTO} onClick={() => track("cta_email", { place: "city_done" })} className="text-[#f4c77b] hover:underline">
               Email me
             </a>
             <a href={contact.github} target="_blank" rel="noreferrer" className="text-[#9ff0e4] hover:underline">

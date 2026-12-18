@@ -113,11 +113,10 @@ export const places: Place[] = [
     story: [
       "Staff check in from a Flutter app, and their face is verified against their profile.",
       "I built the NestJS backend and the super-admin portal, connected the app and deployed it all on 18 Nov 2026.",
-      "Go-live is waiting for approval, because Bangladesh's 2025 data law treats biometrics as sensitive.",
     ],
     stack: ["NestJS", "Prisma", "PostgreSQL", "Next.js", "Flutter", "AWS Rekognition"],
     network: ["Flutter app", "Nginx + Let's Encrypt", "NestJS API", "Face matcher", "PostgreSQL"],
-    delivery: ["Build images", "Compose on our server", "Ports 8100–8200 only", "certbot TLS"],
+    delivery: ["Build images", "Docker Compose", "Only the reverse proxy is public", "certbot TLS"],
     decisions: [
       "Face matching sits behind a FaceMatcher interface, so the cloud provider can be swapped for a local one.",
       "One error format ({ error: { code, message } }) shared by the API and the app, checked by a contract test.",
@@ -132,11 +131,12 @@ export const places: Place[] = [
     label: "The station",
     name: "GenieA",
     period: "Star Innovative · 2026 · 10k+ downloads",
-    teaser: "A public-safety app for Sylhet: one-tap SOS, incident reports and live officer tracking.",
+    teaser: "A public-safety app used by a metropolitan police force: one-tap SOS, incident reports and live officer tracking.",
     story: [
-      "Developed by Star Innovative Technologies for Sylhet Metropolitan Police. I work on its backend.",
+      "Developed by Star Innovative Technologies for a metropolitan police force. I'm the main contributor to its backend.",
       "Police station areas are geofenced, and staff see only the areas they're assigned to.",
       "I added an admin console, an activity log and authenticator-app 2FA, without breaking the live apps.",
+      "I cut a slow admin dashboard from 19 seconds to 0.65 seconds of server time.",
     ],
     stack: ["NestJS", "Microservices", "PostgreSQL / PostGIS", "Redis", "RabbitMQ", "Docker"],
     network: ["Citizen & police apps", "Gateway", "Auth service", "Domain services", "PostGIS"],
@@ -184,15 +184,15 @@ export const places: Place[] = [
     label: "The data center",
     name: "Our own servers",
     period: "Star Innovative · Nov – Dec 2026",
-    teaser: "Every cable in this city ends here. I set up and run these servers.",
+    teaser: "Every cable in this city ends here. I set up and run the servers our apps live on.",
     story: [
-      "I turned an old laptop into a Debian server that replaced a paid VPS, using free tools only.",
-      "Now: Proxmox hosts with separate VMs for staging, the face service and the database.",
-      "Next: one shared database VM (PostgreSQL + PgBouncer, Redis, RabbitMQ), where a new project's database takes one command.",
+      "I set up and run the servers for my team's apps: isolated virtual machines, reverse proxies, TLS and DNS.",
+      "Everything is monitored with Prometheus, Grafana and Loki, and alerts reach the team when something breaks.",
+      "We replaced a paid VPS with our own hardware, using free tools only.",
     ],
     stack: ["Debian", "Proxmox VE", "Docker", "Traefik / Nginx / Caddy", "Cloudflare", "Syncthing"],
-    network: ["Internet", "Public IP / tunnel", "Gateway VM", "Proxmox bridge", "App VMs"],
-    delivery: ["Images in a registry", "Pinned by digest", "Server pulls them", "Backups first"],
+    network: ["Internet", "Cloudflare", "Reverse proxy", "Isolated app VMs", "Monitoring"],
+    delivery: ["Images in a registry", "Pinned by digest", "Server pulls them"],
     decisions: [
       "Each service gets its own VM and private network, so one broken app can't take the others down.",
       "Learned the hard way: backups come before any destructive step, and forced commands are never chained after graceful ones.",
@@ -255,7 +255,36 @@ export const incident = {
 export const LAB_URL = "https://lab.selimreza.cloud";
 
 export const contact = {
-  email: "selim.reza.uits@gmail.com",
+  email: "mail@selimreza.cloud",
   github: "https://github.com/mohammadSelimReza",
   linkedin: "https://www.linkedin.com/in/selim-reza-dev/",
 };
+
+export const HIRE_MAILTO = `mailto:${contact.email}?subject=${encodeURIComponent("Project enquiry")}`;
+
+export const offers = [
+  {
+    name: "AI feature pilot",
+    price: "$45–60/h, or a fixed-price 2-week pilot",
+    what: "Add search, summaries, classification or alerts to data you already have, with patient and personal data kept out of prompts where it doesn't belong.",
+    deliverable: "A working feature behind a flag, plus notes on how it was tested.",
+  },
+  {
+    name: "Backend and cloud audit",
+    price: "$400–700 fixed",
+    what: "A read-only review of your AWS or VPS, Docker, database and CI/CD for security gaps and wasted spend.",
+    deliverable: "Prioritised findings with estimated monthly savings, and fixes on request.",
+  },
+  {
+    name: "Django / PostgreSQL performance rescue",
+    price: "$500–900 fixed",
+    what: "Profile the slowest endpoints, fix N+1 queries, indexes and caching.",
+    deliverable: "Before-and-after timings for every endpoint touched.",
+  },
+  {
+    name: "Maintenance retainer",
+    price: "$400–800/month",
+    what: "Upgrades, monitoring, bug fixes and a monthly health report for a live app.",
+    deliverable: "A fixed number of hours each month and an agreed response time.",
+  },
+];

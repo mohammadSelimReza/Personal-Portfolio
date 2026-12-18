@@ -1,8 +1,11 @@
 import Link from "next/link";
-import { contact, places } from "@/lib/city";
+import { HIRE_MAILTO, contact, offers, places } from "@/lib/city";
 import { experiences, projects } from "@/lib/data";
 
-export const metadata = { title: "Selim Reza: résumé" };
+export const metadata = {
+  title: "Selim Reza: résumé and ways to work together",
+  description: "Backend and AI engineer for small health-tech and AI teams: services, prices, experience and selected work.",
+};
 
 export default function Resume() {
   return (
@@ -11,12 +14,31 @@ export default function Resume() {
         ← back to the city
       </Link>
       <h1 className="mt-8 text-4xl font-semibold text-[#efe9dc]">Selim Reza</h1>
-      <p className="mt-2 text-[17px] text-[#b9bfcf]">Backend engineer moving into infrastructure and SRE · Dhaka, Bangladesh</p>
+      <p className="mt-2 text-[17px] text-[#b9bfcf]">Backend &amp; AI engineer · I build and run production backends, from the API down to the server · Dhaka, Bangladesh (remote)</p>
       <p className="mono mt-4 flex flex-wrap gap-x-5 gap-y-1 text-[13px]">
-        <a href={`mailto:${contact.email}`} className="text-[#f4c77b] hover:underline">{contact.email}</a>
+        <a href={HIRE_MAILTO} className="text-[#f4c77b] hover:underline">{contact.email}</a>
         <a href={contact.github} className="text-[#9ff0e4] hover:underline">GitHub ↗</a>
         <a href={contact.linkedin} className="text-[#9ff0e4] hover:underline">LinkedIn ↗</a>
-        <a href="/Selim_Reza_Resume.pdf" className="text-[#c9cedb] hover:underline">PDF ↓</a>
+      </p>
+
+      <h2 id="work" className="mono mt-14 scroll-mt-8 text-[12px] uppercase tracking-[0.18em] text-[#f4c77b]">Ways to work with me</h2>
+      <p className="mt-3 text-[15px] leading-relaxed text-[#c9cedb]">
+        Contract work for small health-tech and AI teams, up to 20 hours a week, with overlap on US mornings and UK afternoons. Code stays in your repository, and access can be read-only wherever possible.
+      </p>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        {offers.map((o) => (
+          <section key={o.name} className="rounded-xl border border-[#2c3556] bg-[#0e1326] p-5">
+            <h3 className="text-lg font-semibold text-[#efe9dc]">{o.name}</h3>
+            <p className="mono mt-1 text-[12px] text-[#f4c77b]">{o.price}</p>
+            <p className="mt-2 text-[14px] leading-relaxed text-[#c9cedb]">{o.what}</p>
+            <p className="mt-2 text-[13px] leading-relaxed text-[#9aa3b8]">You get: {o.deliverable}</p>
+          </section>
+        ))}
+      </div>
+      <p className="mt-5">
+        <a href={HIRE_MAILTO} className="inline-block rounded-full bg-[#f4c77b] px-4 py-1.5 text-[14px] font-semibold text-[#080c19] hover:bg-[#ffd99a]">
+          Email me about a project
+        </a>
       </p>
 
       <h2 className="mono mt-14 text-[12px] uppercase tracking-[0.18em] text-[#f4c77b]">Experience</h2>
